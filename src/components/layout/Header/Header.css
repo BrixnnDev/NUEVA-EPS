@@ -1,0 +1,159 @@
+﻿/* ===========================================
+   HEADER - NUEVA EPS
+   =========================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--color-navy);
+  transition: box-shadow 0.3s ease;
+  flex-shrink: 0;
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 6px 24px rgba(33, 52, 95, 0.28);
+}
+
+/* ---------- Main bar ---------- */
+.mainbar {
+  background: var(--color-navy);
+}
+
+.mainbar__inner {
+  width: 100%;
+  min-height: 112px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 40px;
+  box-sizing: border-box;
+}
+
+/* Brand */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  flex-shrink: 0;
+  text-decoration: none;
+  line-height: 0;
+}
+
+.brand__logo {
+  display: block;
+  width: 210px;
+  height: auto;
+}
+
+/* Heading (centered title) */
+.mainbar__heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  padding-inline: 12px;
+}
+
+.mainbar__title {
+  font-size: clamp(24px, 2.8vw, 36px);
+  line-height: 1.2;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+  letter-spacing: -0.4px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Spacer mirrors logo width so title stays visually centered */
+.mainbar__spacer {
+  width: 210px;
+  height: 1px;
+  justify-self: end;
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+
+@media (max-width: 1200px) {
+  .mainbar__inner {
+    min-height: 104px;
+    padding: 14px 32px;
+  }
+  .brand__logo {
+    width: 190px;
+  }
+  .mainbar__spacer {
+    width: 190px;
+  }
+}
+
+@media (max-width: 980px) {
+  .mainbar__inner {
+    min-height: 96px;
+    padding: 14px 24px;
+    gap: 16px;
+  }
+  .brand__logo {
+    width: 170px;
+  }
+  .mainbar__spacer {
+    width: 170px;
+  }
+  .mainbar__title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mainbar__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    padding: 18px 20px 20px;
+    min-height: auto;
+  }
+
+  .brand {
+    justify-self: center;
+  }
+
+  .mainbar__spacer {
+    display: none;
+  }
+
+  .mainbar__heading {
+    padding-inline: 0;
+  }
+
+  .mainbar__title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainbar__inner {
+    padding: 16px 16px 18px;
+  }
+  .brand__logo {
+    width: 160px;
+  }
+
+  .mainbar__title {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand__logo {
+    width: 145px;
+  }
+  .mainbar__title {
+    font-size: 19px;
+  }
+}

@@ -1,0 +1,660 @@
+﻿/* ===========================================
+   HOME - Citas (estilo referencia CitasWeb)
+   =========================================== */
+
+.home {
+  background: #ffffff;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.citas-hero {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 28px 0 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Fondo decorativo (referencia) */
+.citas-hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.citas-hero__bg-img {
+  position: absolute;
+  right: -4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(42vw, 640px);
+  max-height: 92%;
+  height: auto;
+  opacity: 0.85;
+  object-fit: contain;
+}
+
+.citas-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+}
+
+.citas-hero__content {
+  width: min(100%, 980px);
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+
+.citas-hero__main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.citas-hero__extra {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 0;
+}
+
+.citas-hero__eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #0C58C6;
+  margin-bottom: 8px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.citas-hero__eyebrow::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 3px;
+  background: #ED1B2F;
+  border-radius: 2px;
+}
+
+.citas-hero__title {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: 800;
+  color: #2B305D;
+  letter-spacing: -1px;
+  margin: 0 0 10px 0;
+}
+
+.citas-hero__subtitle {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #646464;
+  max-width: 580px;
+  margin: 0 auto 22px auto;
+}
+
+/* ---------- Option cards (principal) ---------- */
+.citas-options {
+  width: min(100%, 820px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0 auto;
+}
+
+.cita-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 24px;
+  background: #FFFFFF;
+  border: 1px solid #E6EEF9;
+  border-radius: 25px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  min-height: 110px;
+  position: relative;
+}
+
+.cita-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(43, 48, 93, 0.12);
+  border-color: #CFE0F5;
+}
+
+.cita-card:focus-visible {
+  outline: 2px solid #0C58C6;
+  outline-offset: 4px;
+}
+
+.cita-card__icon-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.cita-card:hover .cita-card__icon-wrap {
+  transform: scale(1.04);
+}
+
+.cita-card__icon {
+  font-size: 28px;
+}
+
+.cita-card--primary .cita-card__icon-wrap {
+  background: #FDEBEC;
+  color: #ED1B2F;
+}
+.cita-card--primary .cita-card__title { color: #2B305D; }
+.cita-card--primary:hover { border-color: #F3C9CF; }
+
+.cita-card--secondary .cita-card__icon-wrap {
+  background: #E6EEF9;
+  color: #0C58C6;
+}
+.cita-card--secondary .cita-card__title { color: #2B305D; }
+
+.cita-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cita-card__title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2B305D;
+  margin: 0 0 5px 0;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+.cita-card__desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #646464;
+  margin: 0;
+}
+
+.cita-card__arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #F7F9FC;
+  color: #2B305D;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  margin-left: 4px;
+}
+
+.cita-card--primary:hover .cita-card__arrow {
+  background: #ED1B2F;
+  color: #FFFFFF;
+  transform: translateX(4px);
+}
+
+.cita-card--secondary:hover .cita-card__arrow {
+  background: #0C58C6;
+  color: #FFFFFF;
+  transform: translateX(4px);
+}
+
+/* ---------- Quick links (3 tarjetas) ---------- */
+.quick-links {
+  width: min(100%, 920px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 auto;
+}
+
+.quick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #F9FBFE;
+  border: 1px solid #E6EEF9;
+  border-radius: 14px;
+  text-decoration: none;
+  text-align: left;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  min-height: 60px;
+}
+
+.quick-card:hover {
+  transform: translateY(-2px);
+  background: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(43, 48, 93, 0.09);
+  border-color: #CFE0F5;
+}
+
+.quick-card:focus-visible {
+  outline: 2px solid #0C58C6;
+  outline-offset: 3px;
+}
+
+.quick-card__icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #EAF2FC;
+  color: #0C58C6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quick-card__icon {
+  font-size: 18px;
+}
+
+.quick-card__title {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #2B305D;
+  min-width: 0;
+}
+
+.quick-card__arrow {
+  font-size: 15px;
+  color: #8A96A8;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.quick-card:hover .quick-card__arrow {
+  color: #ED1B2F;
+  transform: translateX(3px);
+}
+
+/* ---------- Canales no presenciales ---------- */
+.channels {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.channels__title {
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #2B305D;
+  margin: 0;
+  text-align: center;
+  max-width: 760px;
+}
+
+.channels__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.channel-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border: 1px solid #E6EEF9;
+  border-radius: 12px;
+  text-decoration: none;
+  min-height: 48px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  box-shadow: 0 2px 8px rgba(43, 48, 93, 0.04);
+}
+
+.channel-card:hover {
+  transform: translateY(-2px);
+  border-color: #CFE0F5;
+  box-shadow: 0 8px 20px rgba(43, 48, 93, 0.09);
+  background: #FBFCFF;
+}
+
+.channel-card:focus-visible {
+  outline: 2px solid #0C58C6;
+  outline-offset: 3px;
+}
+
+.channel-card__icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #FDEBEC;
+  color: #ED1B2F;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.channel-card__icon {
+  font-size: 16px;
+}
+
+.channel-card__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2B305D;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+
+@media (max-width: 1100px) {
+  .citas-hero__bg-img {
+    width: min(40vw, 520px);
+    right: -8vw;
+    opacity: 0.55;
+  }
+  .quick-links {
+    gap: 12px;
+  }
+  .channels__grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 980px) {
+  .citas-hero {
+    padding: 24px 0 20px;
+    align-items: flex-start;
+  }
+
+  .citas-hero__inner {
+    align-items: flex-start;
+  }
+
+  .citas-hero__content {
+    justify-content: flex-start;
+    gap: 32px;
+  }
+
+  .citas-hero__main {
+    padding-top: 0;
+    padding-bottom: 0;
+    flex: 0 0 auto;
+  }
+
+  .citas-hero__extra {
+    margin-top: 4px;
+  }
+
+  .citas-hero__bg-img {
+    width: 58vw;
+    right: -14vw;
+    top: auto;
+    bottom: -4vw;
+    transform: none;
+    opacity: 0.22;
+  }
+
+  .quick-links {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+  }
+
+  .channels__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 720px) {
+  .citas-options {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .cita-card {
+    padding: 20px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .channels__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .channel-card {
+    justify-content: flex-start;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 540px) {
+  .citas-hero {
+    padding: 20px 0 18px;
+  }
+
+  .citas-hero__content {
+    gap: 28px;
+  }
+
+  .citas-hero__subtitle {
+    font-size: 15px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .cita-card {
+    gap: 14px;
+    padding: 18px 16px;
+    min-height: 100px;
+  }
+
+  .cita-card__icon-wrap {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+  }
+
+  .cita-card__icon {
+    font-size: 24px;
+  }
+
+  .cita-card__title {
+    font-size: 19px;
+  }
+
+  .cita-card__desc {
+    font-size: 14px;
+  }
+
+  .cita-card__arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .quick-card {
+    padding: 12px 12px;
+    align-items: flex-start;
+  }
+
+  .quick-card__arrow {
+    margin-top: 4px;
+  }
+
+  .citas-hero__bg-img {
+    width: 85vw;
+    right: -22vw;
+    opacity: 0.16;
+  }
+}
+
+@media (max-width: 420px) {
+  .cita-card {
+    align-items: flex-start;
+  }
+
+  .cita-card__arrow {
+    align-self: center;
+  }
+
+  .quick-card__title {
+    font-size: 12px;
+  }
+
+  .channels__title {
+    font-size: 12px;
+  }
+}
+
+/* Ajuste para pantallas de escritorio con poca altura (evitar scroll) */
+@media (min-width: 981px) and (max-height: 900px) {
+  .citas-hero {
+    padding: 14px 0 10px;
+  }
+  .citas-hero__content {
+    gap: 12px;
+  }
+  .citas-hero__main {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .citas-hero__eyebrow {
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+  }
+  .citas-hero__title {
+    font-size: clamp(30px, 4vw, 44px);
+    margin-bottom: 6px;
+  }
+  .citas-hero__subtitle {
+    font-size: 14px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .citas-options {
+    gap: 16px;
+  }
+  .cita-card {
+    padding: 16px 20px;
+    min-height: 96px;
+  }
+  .cita-card__icon-wrap {
+    width: 52px;
+    height: 52px;
+  }
+  .cita-card__icon {
+    font-size: 24px;
+  }
+  .cita-card__title {
+    font-size: 19px;
+  }
+  .quick-links {
+    gap: 10px;
+  }
+  .quick-card {
+    padding: 10px 12px;
+    min-height: 54px;
+  }
+  .quick-card__icon-wrap {
+    width: 36px;
+    height: 36px;
+  }
+  .quick-card__title {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .channels {
+    gap: 8px;
+  }
+  .channels__title {
+    font-size: 12px;
+  }
+  .channels__grid {
+    gap: 10px;
+  }
+  .channel-card {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+  .channel-card__icon-wrap {
+    width: 30px;
+    height: 30px;
+  }
+  .channel-card__icon {
+    font-size: 15px;
+  }
+  .channel-card__label {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 981px) and (max-height: 780px) {
+  .citas-hero__eyebrow { display: none; }
+  .citas-hero__title { font-size: 34px; }
+  .citas-hero__subtitle { margin-bottom: 10px; }
+  .quick-card { min-height: 50px; padding: 8px 10px; }
+  .channel-card { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cita-card,
+  .cita-card__icon-wrap,
+  .cita-card__arrow,
+  .quick-card,
+  .quick-card__arrow,
+  .channel-card {
+    transition: none;
+  }
+}

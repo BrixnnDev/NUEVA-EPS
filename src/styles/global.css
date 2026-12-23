@@ -1,0 +1,155 @@
+﻿:root {
+  /* Paleta (referencia CitasWeb NUEVA EPS / Digiturno) */
+  --color-primary: #ED1B2F;
+  --color-primary-dark: #BE1E2D;
+  --color-primary-soft: #FDEBEC;
+
+  --color-navy: #2B305D;
+  --color-navy-dark: #21345F;
+  --color-blue: #0C58C6;
+  --color-blue-soft: #E6EEF9;
+  --color-blue-bg: #F1F9FD;
+
+  --color-teal: #00A79E;
+  --color-teal-soft: #CFEEED;
+
+  --color-ink: #2C2C2D;
+  --color-ink-muted: #646464;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F9F9F9;
+  --color-line: #E6EEF9;
+  --color-line-strong: #DADADA;
+  --color-white: #FFFFFF;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout */
+  --container: 1200px;
+  --transition: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --radius: 10px;
+  --radius-card: 25px;
+  --shadow-soft: 0 8px 24px rgba(43, 48, 93, 0.08);
+  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  min-width: 320px;
+  height: 100%;
+  overflow: hidden;
+}
+
+img, svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+#root {
+  height: 100%;
+}
+
+.app {
+  height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app > main {
+  flex: 1;
+  min-height: 0;
+}
+
+.container {
+  width: min(100% - 48px, var(--container));
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 40px, var(--container));
+  }
+}
+
+/* Utility: visible focus for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/* En pantallas muy pequeñas permitir scroll para no cortar contenido */
+@media (max-width: 720px), (max-height: 640px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  #root,
+  .app {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .app > main {
+    min-height: auto;
+  }
+
+  .home {
+    overflow: visible;
+  }
+}

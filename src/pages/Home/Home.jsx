@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   FiCalendar,
   FiClipboard,
@@ -74,7 +74,7 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.2, 0.8, 0.2, 1] } },
 };
 
-export default function Home() {
+export default function Home({ onNavigate }) {
   return (
     <main id="inicio" className="home">
       <section className="citas-hero" aria-labelledby="citas-title">
@@ -84,12 +84,12 @@ export default function Home() {
 
         <div className="container citas-hero__inner">
           <motion.div
-            className="citas-hero__content"
+            className="citas-hero__split"
             variants={container}
             initial="hidden"
             animate="show"
           >
-            <div className="citas-hero__main">
+            <div className="hero-panel hero-panel--left">
               <motion.p className="citas-hero__eyebrow" variants={item}>
                 Citas Web
               </motion.p>
@@ -111,6 +111,10 @@ export default function Home() {
                       key={opt.id}
                       href={opt.href}
                       className={`cita-card cita-card--${opt.variant}`}
+                      onClick={opt.id === 'nueva' ? (e) => {
+                        e.preventDefault();
+                        onNavigate?.('nueva-cita');
+                      } : undefined}
                     >
                       <div className="cita-card__icon-wrap">
                         <Icon className="cita-card__icon" aria-hidden="true" />
@@ -128,7 +132,7 @@ export default function Home() {
               </motion.div>
             </div>
 
-            <motion.div className="citas-hero__extra" variants={item}>
+            <motion.div className="hero-panel hero-panel--right" variants={item}>
               <div className="quick-links" aria-label="Accesos rápidos">
                 {QUICK_LINKS.map((link) => {
                   const Icon = link.icon;
@@ -143,6 +147,8 @@ export default function Home() {
                   );
                 })}
               </div>
+
+              <span className="hero-panel__divider" aria-hidden="true" />
 
               <div className="channels">
                 <p className="channels__title">
